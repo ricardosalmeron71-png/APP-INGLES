@@ -167,7 +167,240 @@ look around|echar un vistazo|A2|n|m|We're just [looking around], thanks.|Solo es
 plug in|enchufar / conectar|A2|s|d|[Plug in] the charger.|Conecta el cargador.
 put down|dejar (algo) / colgar|B1|s|d|[Put down] that knife!|¡Deja ese cuchillo!
 switch on|encender|A2|s|d|[Switch on] the computer.|Enciende la computadora.
-switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en clase.`;
+switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en clase.
+talk over|hablar de / discutir (un asunto)|B1|s|c|Let's [talk] it [over] with the team.|Hablémoslo con el equipo.
+call up|llamar por teléfono|A2|s|c|I'll [call] you [up] tonight.|Te llamo por teléfono esta noche.
+call on|pedir la participación de / visitar|B1|i|r|The teacher [called on] me to answer.|El maestro me pidió que respondiera.
+act up|portarse mal / fallar|B2|n|d|My laptop is [acting up] again.|Mi laptop está fallando otra vez.
+add up|sumar / tener sentido|B2|n|t|His story doesn't [add up].|Su historia no tiene sentido.
+ask out|invitar a salir|B1|s|r|He [asked] her [out] to the movies.|Él la invitó a salir al cine.
+ask for|pedir|A2|i|d|She [asked for] the bill.|Ella pidió la cuenta.
+back down|echarse para atrás / ceder|B2|n|r|He refused to [back down].|Se negó a echarse para atrás.
+back off|retroceder / dejar en paz|B2|n|r|[Back off]! Give me some space.|¡Aléjate! Dame espacio.
+be over|terminar (acabarse)|A2|n|d|The class [is over].|La clase terminó.
+bear with|tener paciencia con|B2|i|c|Please [bear with] me for a moment.|Por favor ténganme paciencia un momento.
+blow out|apagar (soplando)|A2|s|d|[Blow out] the candles!|¡Apaga las velas!
+boil over|derramarse al hervir|B2|n|d|The milk [boiled over].|La leche se derramó al hervir.
+break into|entrar a la fuerza en|B2|i|d|Thieves [broke into] the house.|Unos ladrones entraron a la fuerza en la casa.
+break out|estallar (guerra, incendio)|B2|n|d|A fire [broke out] in the kitchen.|Se desató un incendio en la cocina.
+break off|romper (un compromiso) / interrumpir|B2|s|r|They [broke off] their engagement.|Rompieron su compromiso.
+bring about|provocar / causar|B2|s|t|The internet [brought about] many changes.|Internet provocó muchos cambios.
+bring back|traer de vuelta / recordar|B1|s|e|This song [brings back] memories.|Esta canción me trae recuerdos.
+bring in|traer / introducir|B2|s|t|The company [brought in] new rules.|La empresa introdujo nuevas reglas.
+bring down|bajar / derribar|B2|s|m|They want to [bring down] prices.|Quieren bajar los precios.
+bring out|lanzar (un producto) / sacar|B2|s|t|The company [brought out] a new phone.|La empresa lanzó un nuevo teléfono.
+build up|acumular / aumentar|B2|s|e|Stress [builds up] over time.|El estrés se acumula con el tiempo.
+bump into|toparse con|B1|i|r|I [bumped into] my teacher at the store.|Me topé con mi maestro en la tienda.
+burn down|quemarse por completo|B2|s|d|The old factory [burned down].|La vieja fábrica se quemó por completo.
+burst into|romper a (llorar, reír)|B2|i|e|She [burst into] tears.|Ella rompió a llorar.
+butt in|interrumpir / entrometerse|B2|n|c|Sorry to [butt in], but I have a question.|Perdón por interrumpir, pero tengo una pregunta.
+call for|requerir|B2|i|t|This situation [calls for] patience.|Esta situación requiere paciencia.
+call in|llamar para avisar|B2|s|t|She [called in] sick today.|Ella llamó para avisar que está enferma.
+care for|cuidar a / gustar|B2|i|r|She [cares for] her sick mother.|Ella cuida a su madre enferma.
+catch on|ponerse de moda / entender|B2|n|d|The trend [caught on] quickly.|La moda se popularizó rápido.
+catch up with|alcanzar (a alguien)|B1|i|r|Go ahead, I'll [catch up with] you.|Adelántate, yo te alcanzo.
+check on|ver cómo está|B1|i|r|I'll [check on] the baby.|Voy a ver cómo está el bebé.
+check up on|vigilar / supervisar|B2|i|r|My boss always [checks up on] me.|Mi jefe siempre me está vigilando.
+cheer on|animar (a quien compite)|B2|s|r|We [cheered on] our team.|Animamos a nuestro equipo.
+chill out|relajarse|B1|n|e|Let's [chill out] this weekend.|Relajémonos este fin de semana.
+chip in|cooperar (con dinero)|B2|n|m|We all [chipped in] for her gift.|Todos cooperamos para su regalo.
+clean out|vaciar y limpiar|B1|s|d|I [cleaned out] the fridge.|Vacié y limpié el refri.
+clear up|aclarar / despejarse|B2|s|c|Let's [clear up] this misunderstanding.|Aclaremos este malentendido.
+clear out|desocupar|B2|s|d|I [cleared out] my closet.|Desocupé mi clóset.
+click on|hacer clic en|A2|i|t|[Click on] the link.|Haz clic en el enlace.
+close down|cerrar (un negocio)|B2|s|t|The store [closed down] last year.|La tienda cerró el año pasado.
+come about|suceder|B2|n|d|How did this [come about]?|¿Cómo sucedió esto?
+come apart|deshacerse / romperse|B2|n|d|The old book [came apart] in my hands.|El libro viejo se deshizo en mis manos.
+come around|cambiar de opinión / visitar|B2|n|r|She'll [come around] eventually.|Al final cambiará de opinión.
+come down|bajar|A2|n|d|[Come down] from the tree!|¡Bájate del árbol!
+come from|venir de / ser de|A2|i|v|Where do you [come from]?|¿De dónde eres?
+come off|desprenderse|B2|n|d|A button [came off] my shirt.|Se me cayó un botón de la camisa.
+come on|¡vamos! / encenderse|A2|n|c|[Come on], we're late!|¡Vamos, llegamos tarde!
+come out|salir / publicarse|B1|n|d|Her new album [comes out] next week.|Su nuevo álbum sale la próxima semana.
+come over|venir (a casa)|A2|n|r|[Come over] for dinner tonight.|Ven a cenar a la casa esta noche.
+come through|salir adelante / cumplir|B2|n|e|He [came through] the operation well.|Él salió bien de la operación.
+come up|surgir|B1|n|t|Something [came up], I can't go.|Surgió algo, no puedo ir.
+count in|incluir (a alguien)|B2|s|r|If you're going, [count] me [in]!|Si van a ir, ¡cuenten conmigo!
+cover up|encubrir / tapar|B2|s|c|They tried to [cover up] the mistake.|Intentaron encubrir el error.
+cut back|recortar (gastos)|B2|n|m|We need to [cut back] this year.|Necesitamos recortar gastos este año.
+cut off|cortar (un servicio) / interrumpir|B2|s|d|They [cut off] our electricity.|Nos cortaron la luz.
+cut out|eliminar / recortar|B2|s|e|I [cut out] sugar from my diet.|Eliminé el azúcar de mi dieta.
+cut up|cortar en pedazos|A2|s|d|[Cut up] the vegetables.|Corta las verduras en pedazos.
+die out|extinguirse|B2|n|d|Dinosaurs [died out] millions of years ago.|Los dinosaurios se extinguieron hace millones de años.
+dig in|empezar a comer|B2|n|d|The food is ready, [dig in]!|La comida está lista, ¡a comer!
+do over|hacer de nuevo|B2|s|t|I had to [do] my homework [over].|Tuve que hacer mi tarea de nuevo.
+do without|arreglárselas sin|B2|i|m|I can't [do without] coffee.|No puedo vivir sin café.
+do up|abrochar / renovar|B2|s|d|[Do up] your seatbelt.|Abróchate el cinturón.
+drag on|alargarse demasiado|B2|n|t|The meeting [dragged on] for hours.|La reunión se alargó por horas.
+draw up|redactar (un documento)|B2|s|t|The lawyer [drew up] the contract.|El abogado redactó el contrato.
+drink up|terminarse la bebida|B1|s|d|[Drink up], we have to go.|Termínate la bebida, nos tenemos que ir.
+drop by|pasar a visitar|B1|n|r|[Drop by] whenever you want.|Pasa cuando quieras.
+drop in|pasar sin avisar|B1|n|r|My aunt [dropped in] yesterday.|Mi tía pasó ayer sin avisar.
+dry off|secarse|A2|n|d|[Dry off] before you come in.|Sécate antes de entrar.
+dwell on|darle vueltas a|B2|i|e|Don't [dwell on] the past.|No le des vueltas al pasado.
+eat up|comerse todo|A2|s|d|[Eat up] your vegetables.|Cómete todas tus verduras.
+fall behind|atrasarse / quedarse atrás|B2|n|t|I [fell behind] with my studies.|Me atrasé en mis estudios.
+fall for|enamorarse de / caer en (un engaño)|B2|i|r|He [fell for] her immediately.|Él se enamoró de ella de inmediato.
+fall off|caerse de|A2|i|d|He [fell off] his bike.|Se cayó de la bici.
+fall over|caerse (perder el equilibrio)|A2|n|d|The vase [fell over].|El florero se cayó.
+fall through|fracasar / no concretarse|B2|n|t|Our plans [fell through].|Nuestros planes no se concretaron.
+feel up to|sentirse con ánimo para|B2|i|e|I don't [feel up to] going out.|No me siento con ánimo de salir.
+fight back|defenderse / reaccionar|B2|n|e|The team [fought back] and won.|El equipo reaccionó y ganó.
+fill out|llenar (un formulario)|A2|s|t|[Fill out] the application.|Llena la solicitud.
+fit in|encajar / adaptarse|B1|n|r|It's hard to [fit in] at a new school.|Es difícil adaptarse en una escuela nueva.
+fix up|arreglar / renovar|B2|s|d|They [fixed up] the old house.|Arreglaron la casa vieja.
+follow up|dar seguimiento|B2|n|t|I'll [follow up] with an email.|Daré seguimiento con un correo.
+fool around|hacer tonterías|B2|n|d|Stop [fooling around] and study.|Deja de hacer tonterías y estudia.
+freak out|asustarse / ponerse como loco|B2|n|e|She [freaked out] when she saw the spider.|Se puso como loca cuando vio la araña.
+get ahead|progresar / salir adelante|B2|n|t|You have to work hard to [get ahead].|Tienes que trabajar duro para salir adelante.
+get around|desplazarse|B2|n|v|It's easy to [get around] by metro.|Es fácil moverse en metro.
+get at|insinuar / querer decir|B2|i|c|What are you [getting at]?|¿Qué quieres decir?
+get down|deprimir / bajar|B1|s|e|This weather [gets] me [down].|Este clima me deprime.
+get in|entrar / subirse (a un coche)|A2|n|v|[Get in], I'll drive you home.|Súbete, te llevo a casa.
+get out|salir / bajarse (de un coche)|A2|n|v|[Get out] of the car.|Bájate del coche.
+get through|superar / pasar por|B2|i|e|We'll [get through] this together.|Saldremos de esto juntos.
+get to|llegar a|A2|i|v|How do I [get to] the station?|¿Cómo llego a la estación?
+get on with|llevarse bien con / continuar con|B2|i|r|I [get on with] my neighbors.|Me llevo bien con mis vecinos.
+give out|repartir / agotarse|B2|s|t|They [gave out] free samples.|Repartieron muestras gratis.
+give off|despedir (olor, calor)|B2|i|d|The flowers [give off] a nice smell.|Las flores despiden un olor agradable.
+go after|ir tras / perseguir|B2|i|e|[Go after] your dreams.|Ve tras tus sueños.
+go against|ir en contra de|B2|i|c|It [goes against] my principles.|Va en contra de mis principios.
+go along with|estar de acuerdo con|B2|i|c|I'll [go along with] your plan.|Estoy de acuerdo con tu plan.
+go by|pasar (el tiempo)|B1|n|d|Time [goes by] so fast.|El tiempo pasa muy rápido.
+go down|bajar / disminuir|B1|n|m|Prices [went down] this month.|Los precios bajaron este mes.
+go for|elegir / intentar|B1|i|d|I'll [go for] the chicken.|Yo pido el pollo.
+go in|entrar|A2|n|d|Let's [go in], it's cold.|Entremos, hace frío.
+go up|subir / aumentar|A2|n|m|The price of gas [went up].|El precio de la gasolina subió.
+go with|combinar con / acompañar|B1|i|m|That tie [goes with] your shirt.|Esa corbata combina con tu camisa.
+go without|pasar sin|B2|i|m|I can't [go without] my morning coffee.|No puedo pasar sin mi café de la mañana.
+grow out of|dejar de quedarle (ropa) al crecer|B2|i|r|He [grew out of] his old clothes.|Su ropa vieja ya no le queda porque creció.
+hand back|devolver (a quien lo entregó)|B1|s|t|The teacher [handed back] our exams.|El maestro nos devolvió los exámenes.
+hand over|entregar|B2|s|t|[Hand over] the keys.|Entrega las llaves.
+hang on|esperar / agarrarse|B1|n|c|[Hang on] a second.|Espera un segundo.
+hang around|andar por ahí|B2|n|r|Teenagers [hang around] the mall.|Los adolescentes andan por el centro comercial.
+head for|dirigirse a|B2|i|v|We're [heading for] the beach.|Vamos rumbo a la playa.
+hear from|tener noticias de|B1|i|c|Have you [heard from] Ana?|¿Has sabido algo de Ana?
+heat up|calentar|A2|s|d|[Heat up] the soup.|Calienta la sopa.
+help out|echar una mano|B1|s|r|Can you [help] me [out]?|¿Me echas una mano?
+hit on|coquetear con / ocurrírsele|B2|i|r|He was [hitting on] her all night.|Estuvo coqueteando con ella toda la noche.
+hold back|contener / retener|B2|s|e|She [held back] her tears.|Ella contuvo las lágrimas.
+iron out|resolver (detalles)|B2|s|t|We need to [iron out] a few problems.|Tenemos que resolver unos problemas.
+join in|unirse / participar|B1|n|r|Can I [join in]?|¿Puedo participar?
+jot down|apuntar rápido|B2|s|t|[Jot down] the address.|Apunta rápido la dirección.
+keep away|mantenerse alejado|B1|n|e|[Keep away] from the fire.|Mantente alejado del fuego.
+keep off|no pisar / mantenerse fuera de|B2|i|d|[Keep off] the grass.|No pisar el pasto.
+keep out|no entrar|B1|n|d|[Keep out]! Private property.|¡No entrar! Propiedad privada.
+keep up|seguir así / mantener|B1|s|t|[Keep up] the good work!|¡Sigue así!
+key in|introducir (datos)|B2|s|t|[Key in] your password.|Introduce tu contraseña.
+kick out|echar (expulsar)|B2|s|r|They [kicked] him [out] of the club.|Lo echaron del club.
+knock down|derribar|B2|s|d|They [knocked down] the old building.|Derribaron el edificio viejo.
+knock out|noquear / eliminar|B2|s|d|The boxer [knocked out] his opponent.|El boxeador noqueó a su oponente.
+knock over|tirar (algo sin querer)|B1|s|d|The cat [knocked over] my glass.|El gato tiró mi vaso.
+lead to|llevar a / causar|B2|i|t|Stress can [lead to] illness.|El estrés puede causar enfermedades.
+leave behind|dejar atrás / olvidar|B1|s|v|I [left] my umbrella [behind].|Se me olvidó el paraguas.
+light up|iluminarse|B2|n|e|Her face [lit up] with joy.|Su cara se iluminó de alegría.
+line up|hacer fila|B1|n|d|Please [line up] at the door.|Por favor hagan fila en la puerta.
+live on|vivir de|B2|i|m|They [live on] a small salary.|Viven de un sueldo pequeño.
+live up to|estar a la altura de|B2|i|e|The movie didn't [live up to] my expectations.|La película no estuvo a la altura de mis expectativas.
+lock up|cerrar con llave|B1|s|d|Don't forget to [lock up].|No olvides cerrar con llave.
+look back|mirar atrás (recordar)|B2|n|e|When I [look back], I feel proud.|Cuando miro atrás, me siento orgulloso.
+look over|revisar|B1|s|t|Can you [look over] my essay?|¿Puedes revisar mi ensayo?
+look through|hojear|B1|i|t|I [looked through] the magazine.|Hojeé la revista.
+make up for|compensar|B2|i|r|I'll [make up for] it tomorrow.|Mañana te lo compenso.
+mess up|arruinar / desordenar|B1|s|d|I [messed up] the exam.|Me fue mal en el examen.
+miss out|perderse (una oportunidad)|B2|n|e|Don't [miss out] on this offer!|¡No te pierdas esta oferta!
+move in|mudarse (a un lugar)|B1|n|d|We [moved in] last week.|Nos mudamos la semana pasada.
+move out|irse de (una casa)|B1|n|d|She [moved out] of her parents' house.|Ella se fue de la casa de sus padres.
+move on|seguir adelante|B1|n|e|It's time to [move on].|Es hora de seguir adelante.
+nod off|cabecear (quedarse dormido)|B2|n|e|I [nodded off] during the movie.|Me quedé dormido durante la película.
+note down|anotar|B1|s|t|[Note down] the key points.|Anota los puntos clave.
+open up|sincerarse / abrir|B2|n|e|He finally [opened up] about his problems.|Por fin habló abiertamente de sus problemas.
+own up|admitir (la culpa)|B2|n|c|Nobody [owned up] to breaking the window.|Nadie admitió haber roto la ventana.
+pass by|pasar (cerca)|A2|n|v|I [passed by] your house.|Pasé por tu casa.
+pass on|transmitir (un mensaje)|B2|s|c|Please [pass on] the message.|Por favor pasa el mensaje.
+pay for|pagar (algo)|A2|i|m|Who's going to [pay for] dinner?|¿Quién va a pagar la cena?
+pay off|valer la pena / liquidar (una deuda)|B2|s|m|Hard work [pays off].|El trabajo duro vale la pena.
+pick on|molestar (a alguien)|B2|i|r|Stop [picking on] your sister.|Deja de molestar a tu hermana.
+pile up|acumularse|B2|n|t|The dishes are [piling up].|Los trastes se están acumulando.
+pull out|sacar / retirarse|B2|s|d|He [pulled out] his wallet.|Sacó su cartera.
+pull up|detenerse (un vehículo)|B2|n|v|A taxi [pulled up] in front of the hotel.|Un taxi se detuvo frente al hotel.
+pull through|recuperarse|B2|n|e|The doctors think she'll [pull through].|Los doctores creen que se recuperará.
+put back|regresar a su lugar|B1|s|d|[Put] the book [back] on the shelf.|Regresa el libro al estante.
+put forward|proponer|B2|s|t|She [put forward] a new plan.|Ella propuso un plan nuevo.
+put in|dedicar / instalar|B2|s|t|He [put in] a lot of effort.|Él dedicó mucho esfuerzo.
+put through|comunicar (por teléfono)|B2|s|c|Can you [put] me [through] to the manager?|¿Me comunica con el gerente?
+put together|armar / reunir|B1|s|t|I [put together] the new desk.|Armé el escritorio nuevo.
+reach out|contactar / tender la mano|B2|n|c|Feel free to [reach out] if you need help.|Contáctame si necesitas ayuda.
+read out|leer en voz alta|B1|s|t|The teacher [read out] the results.|El maestro leyó los resultados en voz alta.
+read up on|informarse sobre|B2|i|t|I [read up on] the topic before the exam.|Me informé sobre el tema antes del examen.
+ring up|llamar por teléfono (británico)|B2|s|c|I'll [ring] you [up] later.|Te llamo más tarde.
+rip off|estafar / cobrar de más|B2|s|m|That taxi driver [ripped] us [off].|Ese taxista nos cobró de más.
+run after|correr tras|B1|i|d|The dog [ran after] the ball.|El perro corrió tras la pelota.
+run through|repasar rápidamente|B2|i|t|Let's [run through] the plan once more.|Repasemos el plan una vez más.
+see to|encargarse de|B2|i|t|Don't worry, I'll [see to] it.|No te preocupes, yo me encargo.
+sell out|agotarse (boletos, producto)|B2|n|m|The tickets [sold out] in an hour.|Los boletos se agotaron en una hora.
+send back|devolver (enviar de vuelta)|B1|s|m|I [sent back] the soup because it was cold.|Devolví la sopa porque estaba fría.
+set out|emprender / partir|B2|n|v|They [set out] on a long journey.|Emprendieron un largo viaje.
+settle in|adaptarse / instalarse|B2|n|r|Are you [settling in] OK?|¿Te estás adaptando bien?
+shop around|comparar precios|B2|n|m|It's smart to [shop around] before buying.|Es inteligente comparar precios antes de comprar.
+show around|mostrar (un lugar)|B1|s|v|Let me [show] you [around].|Déjame mostrarte el lugar.
+shut down|apagar / cerrar|B2|s|t|[Shut down] the computer before you leave.|Apaga la computadora antes de irte.
+sign in|registrarse (al llegar)|A2|n|t|[Sign in] at the front desk.|Regístrate en la recepción.
+sit back|relajarse|B2|n|e|[Sit back] and enjoy the show.|Relájate y disfruta el espectáculo.
+sit up|sentarse derecho|B1|n|e|[Sit up] straight!|¡Siéntate derecho!
+sleep in|dormir hasta tarde|B1|n|d|I [slept in] on Saturday.|El sábado dormí hasta tarde.
+sleep over|quedarse a dormir|B1|n|r|Can my friend [sleep over]?|¿Mi amigo se puede quedar a dormir?
+sneak out|escabullirse|B2|n|r|He [snuck out] of the house.|Se escabulló de la casa.
+speak up|hablar más fuerte|B1|n|c|Please [speak up], I can't hear you.|Por favor habla más fuerte, no te oigo.
+spell out|explicar con detalle|B2|s|c|Do I have to [spell] it [out] for you?|¿Te lo tengo que explicar con detalle?
+split up|separarse|B2|n|r|My parents [split up] when I was ten.|Mis papás se separaron cuando yo tenía diez años.
+stand back|hacerse para atrás|B1|n|d|[Stand back]! It's dangerous.|¡Háganse para atrás! Es peligroso.
+stand by|apoyar / estar listo|B2|i|r|I'll [stand by] you.|Te voy a apoyar.
+stand for|significar (siglas) / tolerar|B2|i|c|What does ASAP [stand for]?|¿Qué significa ASAP?
+stand up for|defender|B2|i|r|[Stand up for] what you believe.|Defiende lo que crees.
+start over|empezar de nuevo|B1|n|t|Let's [start over].|Empecemos de nuevo.
+stay up|quedarse despierto|A2|n|d|I [stayed up] late watching movies.|Me quedé despierto hasta tarde viendo películas.
+stay in|quedarse en casa|A2|n|d|Let's [stay in] tonight.|Quedémonos en casa esta noche.
+step down|renunciar (a un cargo)|B2|n|t|The president [stepped down].|El presidente renunció.
+stick out|sobresalir|B2|n|d|Your label is [sticking out].|Se te ve la etiqueta.
+stock up|abastecerse|B2|n|m|We [stocked up] on food.|Nos abastecimos de comida.
+stop by|pasar (de visita)|B1|n|r|I'll [stop by] after work.|Paso después del trabajo.
+stop over|hacer escala|B2|n|v|We [stopped over] in Dallas.|Hicimos escala en Dallas.
+take apart|desarmar|B1|s|d|He [took apart] the radio.|Él desarmó el radio.
+take away|llevarse / quitar|B1|s|d|The waiter [took away] our plates.|El mesero se llevó nuestros platos.
+take down|anotar / bajar|B2|s|t|[Take down] my number.|Anota mi número.
+take in|asimilar|B2|s|t|It's a lot of information to [take in].|Es mucha información para asimilar.
+take on|asumir / contratar|B2|s|t|She [took on] a new project.|Ella asumió un nuevo proyecto.
+take out|sacar|A2|s|d|[Take out] the trash, please.|Saca la basura, por favor.
+talk back|contestar de mala manera|B2|n|r|Don't [talk back] to your mother.|No le contestes mal a tu mamá.
+tear up|romper (papel)|B1|s|d|She [tore up] the letter.|Ella rompió la carta.
+tear down|demoler|B2|s|d|They [tore down] the old bridge.|Demolieron el puente viejo.
+think about|pensar en / considerar|A2|i|e|I'm [thinking about] moving.|Estoy pensando en mudarme.
+think up|idear / inventar|B2|s|t|He [thought up] a clever plan.|Ideó un plan ingenioso.
+throw out|tirar / echar|B1|s|d|I [threw out] my old shoes.|Tiré mis zapatos viejos.
+tidy up|ordenar|A2|s|d|[Tidy up] your room.|Ordena tu cuarto.
+tie up|amarrar / ocupar|B2|s|d|[Tie up] the dog outside.|Amarra al perro afuera.
+top up|recargar (saldo)|B1|s|m|I need to [top up] my phone.|Necesito recargar mi celular.
+touch down|aterrizar|B2|n|v|The plane [touched down] at noon.|El avión aterrizó al mediodía.
+track down|localizar / dar con|B2|s|t|I finally [tracked down] my old friend.|Por fin di con mi viejo amigo.
+turn back|regresarse|B1|n|v|We had to [turn back] because of the storm.|Tuvimos que regresarnos por la tormenta.
+turn over|voltear|B1|s|d|[Turn over] the page.|Voltea la página.
+turn to|recurrir a|B2|i|r|I can always [turn to] my family.|Siempre puedo recurrir a mi familia.
+wait for|esperar (a alguien o algo)|A2|i|d|I'm [waiting for] the bus.|Estoy esperando el camión.
+wait up|esperar despierto|B2|n|r|Don't [wait up] for me.|No me esperes despierto.
+walk away|alejarse / irse|B1|n|e|He just [walked away].|Él simplemente se fue.
+walk out|salirse (en protesta)|B2|n|t|The workers [walked out].|Los trabajadores se salieron en protesta.
+warm up|calentar (antes del ejercicio)|B1|n|e|Always [warm up] before running.|Siempre calienta antes de correr.
+wear off|pasarse (el efecto)|B2|n|e|The medicine is [wearing off].|El efecto de la medicina se está pasando.
+wind down|relajarse / ir terminando|B2|n|e|I read to [wind down] at night.|Leo para relajarme por la noche.
+wipe out|agotar / eliminar|B2|s|e|The trip [wiped] me [out].|El viaje me dejó agotado.
+wrap up|terminar / envolver|B2|s|t|Let's [wrap up] the meeting.|Terminemos la reunión.
+write back|contestar (por escrito)|B1|n|c|She never [wrote back].|Ella nunca contestó.
+write up|redactar|B2|s|t|I need to [write up] the report.|Necesito redactar el informe.
+zip up|subir el cierre|A2|s|d|[Zip up] your jacket.|Súbete el cierre de la chamarra.
+zone out|distraerse|B2|n|e|I [zoned out] during the lecture.|Me distraje durante la clase.
+beat up|golpear (dar una paliza)|B2|s|d|Some boys [beat] him [up] after school.|Unos chicos le dieron una paliza después de clases.
+blow away|impresionar / volar (con el viento)|B2|s|e|The view [blew] me [away].|La vista me impresionó muchísimo.`;
 
   const TOPICS = {
     d: { icon: '🏠', name: 'Día a día' }, r: { icon: '👫', name: 'Relaciones' }, t: { icon: '💼', name: 'Trabajo y estudio' },
@@ -234,7 +467,7 @@ switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en c
     { id: 'B1', icon: '🌿', name: 'Intermedios', desc: 'Nivel B1', filter: (x) => x.level === 'B1' },
     { id: 'B2', icon: '🌳', name: 'Avanzados', desc: 'Nivel B2', filter: (x) => x.level === 'B2' },
     ...Object.entries(TOPICS).map(([k, t]) => ({ id: 't-' + k, icon: t.icon, name: t.name, desc: 'Por tema', topic: true, filter: (x) => x.topic === k })),
-    ...['up', 'out', 'off', 'down', 'on', 'back', 'away', 'over'].map((p) => ({ id: 'p-' + p, icon: '🔹', name: `Con "${p}"`, desc: 'Por partícula', particle: true, filter: (x) => x.particle === p })),
+    ...['up', 'out', 'off', 'down', 'on', 'in', 'back', 'away', 'over', 'around', 'for'].map((p) => ({ id: 'p-' + p, icon: '🔹', name: `Con "${p}"`, desc: 'Por partícula', particle: true, filter: (x) => x.particle === p })),
     { id: 'all', icon: '📚', name: 'Todos', desc: 'El reto completo', filter: () => true }
   ];
   const groupItems = (id) => { const g = GROUPS.find((x) => x.id === id); return g ? list.filter(g.filter) : []; };
@@ -302,6 +535,18 @@ switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en c
   function writeEx(x) {
     return { type: 'translate', skill: 'writing', phrasal: x.id, strict: true, question: 'Escribe el phrasal verb', source: `${x.es}  →  ${x.verb} …`, answers: [x.id], explain: `${plain(x)} — ${x.exEs}`, ...audio(x), say: null };
   }
+  /** Como en los libros: "She ___ at 6:45 (wake up)" → escribir el phrasal en el tiempo correcto */
+  function tenseEx(x) {
+    const m = x.ex.match(/\[[^\]]+\]/g) || [];
+    if (m.length !== 1) return null;
+    const chunk = m[0].slice(1, -1);
+    const gap = x.ex.replace(m[0], '___');
+    const base = chunk.toLowerCase() === x.id;
+    return { type: 'translate', skill: 'grammar', phrasal: x.id, strict: true,
+      question: base ? 'Completa con el phrasal verb' : 'Completa con el phrasal verb en el tiempo correcto',
+      source: `${gap}   (${x.id})`, hint: base ? '' : 'Fíjate en el tiempo de la frase: puede ir en pasado, con -ing, con -s…',
+      answers: [chunk], explain: `${plain(x)} — ${x.exEs}`, sayAfter: plain(x) };
+  }
   function listenEx(x) {
     const t = plain(x);
     return { type: 'listen_type', skill: 'listening', phrasal: x.id, question: 'Escucha y escribe la frase', audio: t, answers: [t], translation: `${x.exEs} (${x.id} = ${firstEs(x)})` };
@@ -329,9 +574,9 @@ switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en c
     const out = [];
     items.forEach((x, i) => {
       if (mode === 'write') {
-        out.push(writeEx(x));
+        out.push(tenseEx(x) || writeEx(x));
         out.push(particleEx(x) || verbEx(x));
-        if (i % 2 === 0) out.push(listenEx(x));
+        if (i % 2 === 0) out.push(i % 4 === 0 ? writeEx(x) : listenEx(x));
       } else if (mode === 'oral') {
         out.push(speakEx(x));
         if (i % 2 === 0) out.push(listenEx(x));
@@ -342,7 +587,7 @@ switch off|apagar|A2|s|d|[Switch off] your phone in class.|Apaga tu celular en c
         if (r === 1) out.push(reverseEx(x, pool));
         if (r === 2) out.push(separableEx(x) || particleEx(x) || verbEx(x));
         if (r === 3) out.push(i % 2 ? speakEx(x) : listenEx(x));
-        if (r === 4) out.push(writeEx(x));
+        if (r === 4) out.push(tenseEx(x) || writeEx(x));
         if (i % 3 === 1) out.push(sentenceTransEx(x));
       }
     });
