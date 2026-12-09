@@ -871,7 +871,8 @@ window.DATA = (function () {
     { id: 'verbs50', icon: '🔤', name: 'Maestro de verbos', desc: 'Domina 50 verbos' },
     { id: 'pron50', icon: '🎙️', name: 'Voz clara', desc: 'Pronuncia bien 50 palabras distintas' },
     { id: 'twister', icon: '🗣️', name: 'Trabalenguas', desc: 'Saca 80+ en un trabalenguas' },
-    { id: 'tenses5', icon: '⏰', name: 'Maestro de los tiempos', desc: 'Domina 5 tiempos verbales (80%+)' }
+    { id: 'tenses5', icon: '⏰', name: 'Maestro de los tiempos', desc: 'Domina 5 tiempos verbales (80%+)' },
+    { id: 'phrasal30', icon: '🧩', name: 'Experto en phrasal verbs', desc: 'Domina 30 phrasal verbs' }
   ];
 
   const GOALS = [

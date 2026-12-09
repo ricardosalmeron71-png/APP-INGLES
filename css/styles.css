@@ -672,3 +672,7 @@ body.tr-on .tw:hover, body.tr-on .tw.active { background: rgba(28,176,246,.18); 
 .conj td { border-bottom: 1px solid var(--border); padding: 5px 3px; vertical-align: top; }
 .link-say { background: none; border: 0; color: var(--blue); font: inherit; text-align: left; cursor: pointer; padding: 0; }
 .done-step { opacity: .7; }
+
+/* Phrasal verbs */
+.pv-gap { font-size: 1.35rem; line-height: 1.45; font-weight: 800; }
+.pv-gap .blank { display: inline-block; min-width: 56px; border-bottom: 3px solid var(--blue); color: var(--blue); }

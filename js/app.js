@@ -647,6 +647,7 @@
           <a class="practice-card" href="#/writelab" style="--c:#ce82ff"><span>✍️</span><b>Laboratorio de escritura</b><small>Corrección detallada</small></a>
           <a class="practice-card" href="#/coach" style="--c:#ff4b4b"><span>🎙️</span><b>Entrenador de pronunciación</b><small>Te escucha y te corrige sonido por sonido</small></a>
           <a class="practice-card" href="#/verbs" style="--c:#ff9600"><span>🔤</span><b>Verbos</b><small>Regulares e irregulares: juegos, repaso y consulta</small></a>
+          <a class="practice-card" href="#/phrasal" style="--c:#ce82ff"><span>🧩</span><b>Phrasal verbs</b><small>give up, look after, turn off… con juegos y repaso</small></a>
           <a class="practice-card" href="#/tutor" style="--c:#58cc02"><span>🤖</span><b>Tutor con IA</b><small>Conversación real por voz con correcciones</small></a>
           <a class="practice-card" href="#/chat" style="--c:#2bb673"><span>💬</span><b>Diálogos guiados</b><small>Situaciones con opciones · sin internet</small></a>
           <a class="practice-card" href="#/grammar" style="--c:#2b70c9"><span>📘</span><b>Guía gramatical</b><small>Todas las reglas</small></a>
@@ -767,7 +768,8 @@
           <div class="game-grid">${GAMES.map((g) => { const b = g.id === 'time' ? best : bests[g.id]; return `<button class="game-card" data-game="${g.id}"><span>${g.icon}</span><b>${g.name}</b><small>${g.desc}</small>${b ? `<em>🏆 ${b}</em>` : ''}</button>`; }).join('')}</div>
           <h3>⏰ Tiempos verbales</h3>
           <div class="card">${Tn.TENSES.map((t) => { const m = Tn.mastery(u, t.id), on = lvlT.includes(t); return `<div class="skill-line ${on ? '' : 'dim'}"><span>${t.icon} ${t.name}</span><div class="unit-bar"><div style="width:${m || 0}%"></div></div><b>${m == null ? '–' : m}</b></div>`; }).join('')}
-            <div class="row gap"><a class="btn small" href="#/verbs/tenses">📘 Guía de tiempos</a><button class="btn small secondary" data-game="ruleta">🎰 Ruleta</button></div></div>`;
+            <div class="row gap"><a class="btn small" href="#/verbs/tenses">📘 Guía de tiempos</a><button class="btn small secondary" data-game="ruleta">🎰 Ruleta</button></div></div>
+          <a class="card daily-verbs" href="#/phrasal"><div class="row gap"><span class="big-emoji">🧩</span><div class="grow"><b>Phrasal verbs</b><div class="small muted">give up, look after, turn off… ${Pv.stats(u).mastered}/${Pv.list.length} dominados${Pv.due(u).length ? ` · ${Pv.due(u).length} para repasar hoy` : ''}</div></div><span>▶</span></div></a>`;
         })()}
         <h3>Practicar por grupo</h3>
         <div class="skill-list">${Vb.GROUPS.filter((g) => !['aaa', 'abb', 'aba', 'abc'].includes(g.id)).map(groupCard).join('')}</div>
@@ -987,6 +989,338 @@
     });
   }
 
+
+  /* ------------------ PHRASAL VERBS: centro, práctica, juegos y consulta ------------------ */
+  const Pv = window.Phrasal;
+  const pvHooks = (u) => {
+    const base = lessonHooks(u);
+    return {
+      ...base,
+      onResult: (ex, ok, retry) => {
+        base.onResult(ex, ok, retry);
+        if (ex.phrasal && !retry) St.update((x) => { Pv.record(x, ex.phrasal, ok); Eg.track(x, 'verbs', 1); });
+      }
+    };
+  };
+  const pvDots = (r) => `${'●'.repeat(Math.min((r || {}).box || 0, 6))}${'○'.repeat(Math.max(0, 6 - ((r || {}).box || 0)))}`;
+  /** Phrasal verbs para una sesión o juego: repaso pendiente, luego los de su nivel */
+  function pvPool(u, gid, n) {
+    let items;
+    if (gid === 'review') {
+      items = Pv.due(u).slice(0, n);
+      if (items.length < n) items = [...items, ...Pv.pickForSession(u, Pv.forLevel(u.level), n * 2).filter((x) => !items.includes(x))];
+    } else if (gid === 'hard') items = Pv.hard(u);
+    else items = Pv.pickForSession(u, Pv.groupItems(gid), n);
+    if (items.length < 4) items = [...items, ...Pv.pickForSession(u, Pv.forLevel(u.level), n).filter((x) => !items.includes(x))];
+    return items.slice(0, n);
+  }
+
+  routes.phrasal = (sub, a, b) => {
+    if (sub === 'play') return pvPlay(a, b);
+    if (sub === 'time') return pvTime(a);
+    if (sub === 'memo') return pvMemo(a);
+    if (sub === 'list') return pvList();
+    const u = St.user();
+    const st = Pv.stats(u), lvl = Pv.forLevel(u.level), stL = Pv.stats(u, lvl);
+    const due = Pv.due(u).length, hard = Pv.hard(u).length;
+    const best = (u.progress.gameBest || {}).pvtime || 0, bestM = (u.progress.gameBest || {}).pvmemo || 0;
+    const card = (g) => {
+      const it = Pv.groupItems(g.id), s = Pv.stats(u, it);
+      return `<button class="skill-row vgroup" data-g="${g.id}"><span class="big-emoji">${g.icon}</span><div class="grow"><b>${esc(g.name)}</b><div class="small muted">${esc(g.desc)} · ${it.length}</div>
+        <div class="unit-bar"><div style="width:${Math.round(100 * s.mastered / it.length)}%"></div></div></div><span class="muted small">${s.mastered}/${it.length}</span></button>`;
+    };
+    app.innerHTML = `
+      ${topbar(u)}
+      <main class="screen page">
+        <div class="page-head"><a href="#/practice" class="back">←</a><h2>🧩 Phrasal verbs</h2></div>
+        <p class="muted small">Un verbo + una partícula (up, out, off…) que juntos cambian de significado: <b>give</b> = dar, <b>give up</b> = rendirse.</p>
+        <div class="grid2 vstats">
+          <div class="stat"><span>🎯</span><b>${stL.mastered}/${stL.total}</b><small>Dominados de tu nivel (${esc(u.level)})</small></div>
+          <div class="stat"><span>📚</span><b>${st.mastered}/${st.total}</b><small>Dominados en total</small></div>
+        </div>
+        <div class="stack">
+          <a class="btn" href="#/phrasal/play/review/mix">🧠 Repaso del día ${due ? `(${due})` : ''}</a>
+          <div class="row gap">
+            <a class="btn secondary" href="#/phrasal/list">📖 Consultar</a>
+            <button class="btn secondary" id="pv-guide">💡 Cómo funcionan</button>
+          </div>
+          ${hard ? `<a class="btn small secondary" href="#/phrasal/play/hard/mix">❌ Practicar mis difíciles (${hard})</a>` : ''}
+        </div>
+        <h3>🎮 Juegos</h3>
+        <div class="game-grid">
+          <button class="game-card" data-pg="time"><span>⏱️</span><b>Contrarreloj de partículas</b><small>¿up, out, off…? 60 segundos</small>${best ? `<em>🏆 ${best}</em>` : ''}</button>
+          <button class="game-card" data-pg="memo"><span>🃏</span><b>Memorama</b><small>Une cada phrasal verb con su significado</small>${bestM ? `<em>🏆 ${bestM}</em>` : ''}</button>
+        </div>
+        <h3>Por nivel</h3>
+        <div class="skill-list">${Pv.GROUPS.filter((g) => /^(A2|B1|B2)$/.test(g.id)).map(card).join('')}</div>
+        <h3>Por tema</h3>
+        <div class="skill-list">${Pv.GROUPS.filter((g) => g.topic).map(card).join('')}</div>
+        <h3>Por partícula</h3>
+        <p class="small muted">Cada partícula tiene una idea general. Aprenderlos juntos ayuda a adivinar los nuevos.</p>
+        <div class="skill-list">${Pv.GROUPS.filter((g) => g.particle).map(card).join('')}</div>
+        <div class="skill-list">${card(Pv.GROUPS.find((g) => g.id === 'all'))}</div>
+      </main>
+      ${tabbar('practice')}`;
+    $$('[data-g]').forEach((el) => el.addEventListener('click', () => pvModeModal(el.dataset.g)));
+    $$('[data-pg]').forEach((el) => el.addEventListener('click', () => pvGameModal(el.dataset.pg)));
+    $('#pv-guide').addEventListener('click', pvGuide);
+  };
+
+  function pvGuide() {
+    modal(`
+      <h3>💡 Cómo funcionan los phrasal verbs</h3>
+      <p>Son un verbo + una partícula. El significado casi nunca es la suma de las dos palabras, por eso conviene aprenderlos <b>con una frase de ejemplo</b>.</p>
+      <h4>La idea de cada partícula</h4>
+      <div class="vocab-list">${Pv.PARTICLE_GUIDE.map((g) => `<div class="vocab-item">${g.icon} <b>${esc(g.p)}</b> — ${esc(g.idea)}<div class="small muted">${esc(g.ex)}</div></div>`).join('')}</div>
+      <h4>¿Dónde va el objeto?</h4>
+      <ul class="tips">
+        <li><b>Separables:</b> turn off the TV / turn the TV off. Con pronombre (it, him, her, them) va <b>siempre en medio</b>: turn <b>it</b> off ✅ — turn off it ❌</li>
+        <li><b>Inseparables:</b> el objeto va siempre después: look after <b>her</b> ✅ — look her after ❌</li>
+        <li><b>Sin objeto:</b> no llevan complemento: wake up, sit down, grow up.</li>
+      </ul>
+      <h4>Se conjugan como el verbo</h4>
+      <p class="small">Solo cambia el verbo, la partícula queda igual: give up → <b>gave</b> up → <b>given</b> up → <b>giving</b> up.</p>
+      <button class="btn ghost" data-close>Cerrar</button>`);
+  }
+
+  function pvModeModal(gid) {
+    const g = Pv.GROUPS.find((x) => x.id === gid);
+    modal(`
+      <div class="center-text"><div class="big-emoji">${g.icon}</div><h3>${esc(g.name)}</h3><p class="muted small">${esc(g.desc)} · ${Pv.groupItems(gid).length} phrasal verbs</p></div>
+      <div class="stack">
+        <a class="btn" href="#/phrasal/play/${gid}/mix">🎲 Mixto (significado, partícula, escuchar y hablar)</a>
+        <a class="btn secondary" href="#/phrasal/play/${gid}/write">✍️ Escrito</a>
+        <a class="btn secondary" href="#/phrasal/play/${gid}/oral">🎤 Oral y pronunciación</a>
+        <a class="btn secondary" href="#/phrasal/time/${gid}">⏱️ Contrarreloj de partículas</a>
+        <a class="btn secondary" href="#/phrasal/memo/${gid}">🃏 Memorama</a>
+        <button class="btn ghost" data-close>Cancelar</button>
+      </div>`, (m, close) => $$('a', m).forEach((el) => el.addEventListener('click', close)));
+  }
+  function pvGameModal(game) {
+    const u = St.user(), due = Pv.due(u).length, hard = Pv.hard(u).length;
+    const opts = [['review', `🧠 Mi repaso y mi nivel${due ? ` (${due})` : ''}`], ...(hard ? [['hard', `❌ Mis difíciles (${hard})`]] : []),
+      ...Pv.GROUPS.filter((g) => !g.particle).map((g) => [g.id, `${g.icon} ${g.name}`])];
+    modal(`<div class="center-text"><div class="big-emoji">${game === 'time' ? '⏱️' : '🃏'}</div><h3>${game === 'time' ? 'Contrarreloj de partículas' : 'Memorama'}</h3></div>
+      <div class="stack">${opts.map(([v, l], i) => `<a class="btn ${i ? 'secondary' : ''} small" href="#/phrasal/${game}/${v}">${esc(l)}</a>`).join('')}
+      <button class="btn ghost" data-close>Cancelar</button></div>`, (m, close) => $$('a', m).forEach((el) => el.addEventListener('click', close)));
+  }
+
+  function pvPlay(gid, mode) {
+    const u = St.user();
+    const items = pvPool(u, gid, 8);
+    if (!items.length) return go('/phrasal');
+    const md = ['mix', 'write', 'oral'].includes(mode) ? mode : 'mix';
+    const g = Pv.GROUPS.find((x) => x.id === gid);
+    let ex = Pv.buildSession(items, md, g ? Pv.groupItems(gid) : Pv.list);
+    if (speakingDisabled(u) && md !== 'oral') ex = ex.filter((e) => e.type !== 'speak');
+    let finished = false;
+    leaveGuard = () => finished || confirm('¿Salir de la práctica de phrasal verbs?');
+    Ex.run(app, {
+      mode: 'practice', exercises: ex, settings: u.settings, hooks: pvHooks(u),
+      onExit: () => { finished = true; go('/phrasal'); },
+      onComplete: (r) => {
+        finished = true; leaveGuard = null;
+        const xp = 8 + Math.round(r.score / 8);
+        let got = [];
+        St.update((x) => { St.addXP(x, xp); x.progress.minutesByDay[St.today()] = (x.progress.minutesByDay[St.today()] || 0) + r.minutes; got = St.checkAchievements(x); });
+        Sp.beep('done'); if (r.score >= 80) confetti();
+        const p = St.user().progress.phrasal || {};
+        app.innerHTML = `
+          <div class="screen page result">
+            <div class="center-text"><div class="mascot bounce">🦉</div><h2>¡Práctica terminada!</h2></div>
+            <div class="grid3 result-stats wide"><div class="rs xp"><small>XP</small><b>+${xp}</b></div><div class="rs acc"><small>Precisión</small><b>${r.score}%</b></div><div class="rs time"><small>Tiempo</small><b>${Math.max(1, Math.round(r.minutes))} min</b></div></div>
+            <div class="card"><h4>Phrasal verbs de esta sesión</h4>${items.map((x) => `<button class="verb-row" data-pv="${esc(x.id)}"><span class="vdots">${pvDots(p[x.id])}</span><b>${esc(x.id)}</b> <span class="muted">${esc(Pv.firstEs(x))}</span></button>`).join('')}
+              <p class="small muted">● = nivel de memoria. Con 4 o más cuenta como dominado; volverá a tu repaso para que no lo olvides.</p></div>
+            <div class="stack"><a class="btn" href="#/phrasal/play/${gid}/${md}">🔁 Otra ronda</a><a class="btn secondary" href="#/phrasal">Volver a phrasal verbs</a></div>
+          </div>`;
+        $$('[data-pv]').forEach((el) => el.addEventListener('click', () => pvDetail(el.dataset.pv)));
+        announceAchievements(got);
+      }
+    });
+  }
+
+  /** Fin de un juego de phrasal verbs (los juegos son práctica libre: no cambian el dominio) */
+  function pvFinish(game, gid, results, score, label) {
+    leaveGuard = null;
+    const n = results.length, okN = results.filter((r) => r.ok).length;
+    const xp = Math.min(40, 6 + okN * 2);
+    let got = [], rec = false;
+    St.update((x) => {
+      St.addXP(x, xp);
+      const b = (x.progress.gameBest = x.progress.gameBest || {});
+      if (score > (b[game] || 0)) { b[game] = score; rec = true; }
+      got = St.checkAchievements(x);
+    });
+    Sp.beep('done'); if (n && okN / n >= 0.8) confetti();
+    const uniq = [...new Map(results.map((r) => [r.id, r])).values()];
+    app.innerHTML = `
+      <div class="screen page result">
+        <div class="center-text"><div class="mascot bounce">${game === 'pvtime' ? '⏱️' : '🃏'}</div><h2>${rec ? '¡Nuevo récord! 🏆' : '¡Juego terminado!'}</h2>
+          <div class="tg-final">${score}</div><p class="muted">${esc(label)}</p></div>
+        <div class="grid3 result-stats wide"><div class="rs xp"><small>XP</small><b>+${xp}</b></div><div class="rs acc"><small>Aciertos</small><b>${okN}/${n}</b></div><div class="rs time"><small>Phrasal</small><b>${uniq.length}</b></div></div>
+        ${uniq.length ? `<div class="card"><h4>Phrasal verbs de este juego</h4>${uniq.map((r) => { const x = Pv.byId.get(r.id); const ok = results.filter((y) => y.id === r.id).every((y) => y.ok); return `<button class="verb-row" data-pv="${esc(x.id)}"><span class="vdots">${ok ? '✅' : '❌'}</span><b>${esc(x.id)}</b> <span class="muted">${esc(Pv.firstEs(x))}</span></button>`; }).join('')}
+          <p class="small muted">🎮 Los juegos son práctica libre: no cambian tu dominio. Para subirlo usa el <b>🧠 Repaso del día</b> y las prácticas por grupo.</p></div>` : ''}
+        <div class="stack"><a class="btn" href="#/phrasal/${game === 'pvtime' ? 'time' : 'memo'}/${gid}">🔁 Jugar otra vez</a><a class="btn secondary" href="#/phrasal">Volver a phrasal verbs</a></div>
+      </div>`;
+    $$('[data-pv]').forEach((el) => el.addEventListener('click', () => pvDetail(el.dataset.pv)));
+    announceAchievements(got);
+  }
+
+  /* ---- ⏱️ Contrarreloj de partículas ---- */
+  function pvTime(gid) {
+    const u = St.user();
+    let pool = gid === 'review' ? Pv.forLevel(u.level) : gid === 'hard' ? Pv.hard(u) : Pv.groupItems(gid);
+    if (pool.length < 4) pool = Pv.forLevel(u.level);
+    let score = 0, combo = 0, time = 60, q = null, timer = null, over = false, busy = false;
+    const results = [];
+    leaveGuard = () => over || confirm('¿Salir del contrarreloj?');
+    app.innerHTML = `
+      <div class="screen timegame">
+        <div class="row between tg-top"><a href="#/phrasal" class="back">✕</a><b class="tg-score">⭐ <span id="sc">0</span></b><b class="tg-combo" id="cb"></b></div>
+        <div class="tg-bar"><div id="tb"></div></div>
+        <div class="tg-q" id="q"></div>
+        <div class="tg-opts" id="o"></div>
+        <p class="small muted center-text">Elige la partícula que completa la frase. ¡Cada acierto suma +2 segundos!</p>
+      </div>`;
+    const end = () => {
+      if (over) return; over = true; clearInterval(timer);
+      if (!$('#q')) return;
+      pvFinish('pvtime', gid, results, score, 'puntos en 60 segundos');
+    };
+    const next = () => {
+      if (!$('#q')) { clearInterval(timer); return; }
+      q = Pv.quickQuestion(pool);
+      $('#q').innerHTML = `<div class="tg-form">${esc(Pv.firstEs(q.x))}</div><div class="tg-verb pv-gap">${esc(q.gap).replace('___', '<span class="blank">&nbsp;?&nbsp;</span>')}</div>`;
+      $('#o').innerHTML = q.opts.map((o, i) => `<button class="option" data-i="${i}">${esc(o)}</button>`).join('');
+      $$('#o .option').forEach((b) => b.addEventListener('click', () => {
+        if (over || busy) return;
+        const ok = +b.dataset.i === q.answer;
+        results.push({ id: q.x.id, ok });
+        if (ok) {
+          combo++; score += combo >= 3 ? 2 : 1; time = Math.min(60, time + 2);
+          b.classList.add('correct'); Sp.beep('ok');
+          busy = true; setTimeout(() => { busy = false; if (!over) next(); }, 350);
+        } else {
+          combo = 0; b.classList.add('wrong'); $$('#o .option')[q.answer].classList.add('correct'); Sp.beep('bad');
+          Sp.speak(Pv.plain(q.x));
+          busy = true; setTimeout(() => { busy = false; if (!over) next(); }, 1600);
+        }
+        $('#sc').textContent = score; $('#cb').textContent = combo >= 3 ? `🔥 x2` : '';
+      }));
+    };
+    next();
+    timer = setInterval(() => {
+      if (!$('#tb')) { clearInterval(timer); over = true; return; }
+      time -= 0.1; $('#tb').style.width = `${Math.max(0, time / 60 * 100)}%`;
+      if (time <= 0) end();
+    }, 100);
+  }
+
+  /* ---- 🃏 Memorama de phrasal verbs ---- */
+  function pvMemo(gid) {
+    const u = St.user();
+    const used = new Set(), items = [];
+    for (const x of Ls.shuffle(pvPool(u, gid, 16))) {
+      const m = Pv.firstEs(x).toLowerCase();
+      if (used.has(m)) continue;
+      used.add(m); items.push(x);
+      if (items.length === 6) break;
+    }
+    const cards = Ls.shuffle(items.flatMap((x, i) => [{ id: i, text: x.id, en: true }, { id: i, text: Pv.firstEs(x), en: false }]));
+    let open = [], matched = 0, moves = 0, over = false;
+    const missed = new Set(), results = [];
+    leaveGuard = () => over || confirm('¿Salir del juego?');
+    app.innerHTML = `<div class="screen arcade"><div class="arc-top"><a href="#/phrasal" class="back">✕</a><b>🃏 Memorama</b><div class="arc-stat" id="arc-stat"></div></div><div id="arc-body"></div></div>`;
+    const body = $('#arc-body');
+    const stat = () => { $('#arc-stat').textContent = `${matched}/${items.length} · ${moves} mov.`; };
+    body.innerHTML = `<p class="center-text small muted">Une cada phrasal verb con su <b>significado</b>. Toca dos cartas.</p>
+      <div class="memo-grid">${cards.map((c, k) => `<button class="memo-card" data-k="${k}"><span class="memo-back">?</span><span class="memo-front">${esc(c.text)}</span></button>`).join('')}</div>`;
+    stat();
+    $$('.memo-card', body).forEach((el) => el.addEventListener('click', () => {
+      const c = cards[+el.dataset.k];
+      if (over || el.classList.contains('flip') || open.length === 2) return;
+      el.classList.add('flip'); if (c.en) Sp.speak(c.text);
+      open.push({ el, c });
+      if (open.length < 2) return;
+      moves++;
+      const [a, b] = open;
+      if (a.c.id === b.c.id) {
+        a.el.classList.add('done'); b.el.classList.add('done'); matched++; open = [];
+        const x = items[a.c.id];
+        results.push({ id: x.id, ok: !missed.has(a.c.id) }); Sp.beep('ok');
+        St.update((y) => Eg.track(y, 'verbs', 1));
+        setTimeout(() => Sp.speak(Pv.plain(x)), 400);
+        if (matched === items.length) { over = true; setTimeout(() => body.isConnected && pvFinish('pvmemo', gid, results, Math.max(10, 100 - (moves - items.length) * 8), `puntos · ${moves} movimientos`), 1400); }
+      } else {
+        missed.add(a.c.id); missed.add(b.c.id); Sp.beep('bad');
+        setTimeout(() => { a.el.classList.remove('flip'); b.el.classList.remove('flip'); open = []; }, 950);
+      }
+      stat();
+    }));
+  }
+
+  /* ---- 📖 Consulta ---- */
+  let pvQuery = '', pvFilter = 'all';
+  function pvList() {
+    const u = St.user(), p = u.progress.phrasal || {};
+    app.innerHTML = `
+      ${topbar(u)}
+      <main class="screen page">
+        <div class="page-head"><a href="#/phrasal" class="back">←</a><h2>📖 Phrasal verbs</h2></div>
+        <input id="pvq" placeholder="Busca en inglés o en español (ej. give, apagar)" value="${esc(pvQuery)}" autocomplete="off" autocapitalize="off">
+        <div class="chips-row" id="pvf">${[['all', 'Todos'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2'], ['mastered', '⭐ Dominados'], ['hard', '❌ Difíciles']].map(([k, l]) => `<button class="chip-s ${pvFilter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+        <div id="pvres"></div>
+      </main>
+      ${tabbar('practice')}`;
+    const draw = () => {
+      const res = Pv.search(pvQuery).filter((x) => pvFilter === 'all' ? true : pvFilter === 'mastered' ? (p[x.id] || {}).box >= 4 : pvFilter === 'hard' ? (p[x.id] || {}).bad > 0 : x.level === pvFilter);
+      $('#pvres').innerHTML = res.length
+        ? `<p class="small muted">${res.length} resultado${res.length === 1 ? '' : 's'}</p>${res.map((x) => `<button class="verb-row" data-pv="${esc(x.id)}"><span class="vdots">${p[x.id] ? pvDots(p[x.id]) : x.level}</span><b>${esc(x.id)}</b> <span class="muted">${esc(x.es)}</span></button>`).join('')}`
+        : '<div class="card small">No encontré ese phrasal verb en la lista.</div>';
+      $$('[data-pv]', $('#pvres')).forEach((el) => el.addEventListener('click', () => pvDetail(el.dataset.pv)));
+    };
+    $('#pvq').addEventListener('input', (e) => { pvQuery = e.target.value; draw(); });
+    $$('#pvf .chip-s').forEach((c) => c.addEventListener('click', () => { pvFilter = c.dataset.f; $$('#pvf .chip-s').forEach((d) => d.classList.toggle('on', d === c)); draw(); }));
+    draw();
+  }
+
+  function pvDetail(id) {
+    const x = Pv.byId.get(id);
+    if (!x) return;
+    const u = St.user(), r = (u.progress.phrasal || {})[id];
+    const fam = Pv.list.filter((y) => y.verb === x.verb && y.id !== x.id);
+    const v = Vb.byBase.get(x.verb);
+    const forms = v ? [v.base, v.past[0], v.pp[0], v.ing[0]].map((f) => `${f} ${x.particle}`) : null;
+    const t = Pv.TYPES[x.type], tp = Pv.TOPICS[x.topic];
+    const pronounEx = x.type === 's' ? `${x.verb} it ${x.particle}` : x.type === 'i' ? `${x.id} it` : null;
+    modal(`
+      <div class="center-text"><h2 class="vtitle">${esc(x.id)} <button class="btn-speaker small" data-say="${esc(x.id)}">🔊</button></h2>
+        <div class="muted">${esc(x.es)}</div>
+        <div class="row gap center wrap"><span class="pill" style="--c:#ce82ff">${x.level}</span><span class="pill" style="--c:#1cb0f6">${t.name}</span><span class="pill" style="--c:#58cc02">${tp.icon} ${tp.name}</span></div></div>
+      <h4>Ejemplo</h4>
+      <div class="vocab-list"><button class="vocab-item" data-say="${esc(Pv.plain(x))}">🔊 <b>${esc(Pv.plain(x))}</b><div class="small muted">${esc(x.exEs)}</div></button></div>
+      <p class="small">${esc(t.desc)}${pronounEx ? ` · Con pronombre: <b>${esc(pronounEx)}</b>` : ''}</p>
+      ${forms ? `<h4>Se conjuga como "${esc(x.verb)}"</h4><div class="vocab-list"><button class="vocab-item" data-say="${esc(forms.join(', '))}">🔊 <b>${esc(forms.join(' – '))}</b><div class="small muted">presente – pasado – participio – gerundio · la partícula no cambia</div></button></div>` : ''}
+      ${fam.length ? `<h4>Familia de "${esc(x.verb)}"</h4><div class="chips-row">${fam.map((y) => `<button class="chip-s" data-pvf="${esc(y.id)}">${esc(y.id)} <small class="muted">${esc(Pv.firstEs(y))}</small></button>`).join('')}</div>` : ''}
+      ${r ? `<p class="small muted">Tu memoria: ${pvDots(r)} · ✔️ ${r.ok} · ✖️ ${r.bad}</p>` : ''}
+      <h4>🎤 Practica la pronunciación</h4>
+      <div id="pvspeak"></div>
+      <button class="btn secondary" id="pvadd">➕ Agregar a mi repaso de hoy</button>
+      <button class="btn ghost" data-close>Cerrar</button>`, (m, close) => {
+      Ex.bindSpeakers(m);
+      Sp.speak(x.id);
+      const holder = $('#pvspeak', m);
+      const ctxS = { mode: 'practice', settings: u.settings, setReady() {}, submit() {}, skipSpeaking() {}, sound: () => {}, onSpeak: () => {} };
+      window.ExercisesRenderers.speak({ type: 'speak', question: 'Di la frase', text: Pv.plain(x), translation: x.exEs }, holder, ctxS);
+      const sk = $('.skip-speak', holder); if (sk) sk.remove();
+      const tt = $('.ex-title', holder); if (tt) tt.remove();
+      $$('[data-pvf]', m).forEach((el) => el.addEventListener('click', () => { close(); setTimeout(() => pvDetail(el.dataset.pvf), 50); }));
+      $('#pvadd', m).addEventListener('click', (e) => {
+        St.update((y) => { const p = (y.progress.phrasal = y.progress.phrasal || {}); p[id] = { ...(p[id] || { box: 1, ok: 0, bad: 0 }), due: St.today() }; });
+        e.target.disabled = true; e.target.textContent = '✅ Agregado al repaso de hoy';
+      });
+    });
+  }
 
   /* ------------------ ENTRENADOR DE PRONUNCIACIÓN ------------------ */
   const Pn = window.Pron;
