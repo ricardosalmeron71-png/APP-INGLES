@@ -7,7 +7,7 @@
 //
 // Secretos opcionales:
 //   TUTOR_MODEL     modelo de Claude (por defecto claude-haiku-5-5, el más económico)
-//   AI_DAILY_LIMIT  mensajes por usuario al día (por defecto 50)
+//   AI_DAILY_LIMIT  mensajes por usuario al día (por defecto 40)
 //   TRANSLATE_MODEL modelo del traductor (por defecto el mismo que TUTOR_MODEL).
 //                   Para traducciones aún más finas: claude-sonnet-5-5 (cuesta más).
 //
@@ -19,7 +19,7 @@ import Anthropic from "npm:@anthropic-ai/sdk";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const MODEL = Deno.env.get("TUTOR_MODEL") || "claude-haiku-5-5";
-const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") || 50);
+const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") || 40);
 const TRANSLATE_MODEL = Deno.env.get("TRANSLATE_MODEL") || MODEL;
 // La red de respaldo del servidor (fallbacks) existe para Opus, Fable y Sonnet 5.5; no para Haiku.
 const supportsFallbacks = (m: string) => /^claude-(opus-5|fable-5|sonnet-5-5)/.test(m);
@@ -224,7 +224,7 @@ Deno.serve(async (req) => {
     console.error(e);
     return json({ error: "No se pudo verificar el límite de uso." }, 500);
   }
-  if (remaining < 0) return json({ error: `Llegaste al límite de ${DAILY_LIMIT} mensajes con el tutor por hoy. ¡Vuelve mañana!` }, 429);
+  if (remaining < 0) return json({ error: `Llegaste al límite de ${DAILY_LIMIT} usos de IA por hoy (tutor y traductor). ¡Vuelve mañana!` }, 429);
 
   try {
     if (mode === "translate") {
