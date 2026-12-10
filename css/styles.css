@@ -677,3 +677,12 @@ body.tr-on .tw:hover, body.tr-on .tw.active { background: rgba(28,176,246,.18); 
 .pv-gap { font-size: 1.35rem; line-height: 1.45; font-weight: 800; }
 .pv-gap .blank { display: inline-block; min-width: 56px; border-bottom: 3px solid var(--blue); color: var(--blue); }
 .vocab-item.dim { opacity: .6; }
+
+/* Traductor */
+.tr-box textarea { width: 100%; min-height: 110px; border: none; resize: vertical; font: inherit; font-size: 1.05rem; background: transparent; color: inherit; outline: none; }
+.tr-main { font-size: 1.3rem; font-weight: 700; line-height: 1.45; margin: 8px 0 12px; white-space: pre-wrap; }
+.tr-alt { margin: 6px 0; line-height: 1.4; }
+.tr-notes { margin: 4px 0 0; padding-left: 20px; }
+.tr-notes li { margin: 4px 0; }
+.tr-res h4 { margin: 14px 0 6px; }
+button.vocab-item { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }

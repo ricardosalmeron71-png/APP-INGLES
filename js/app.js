@@ -649,6 +649,7 @@
           <a class="practice-card" href="#/verbs" style="--c:#ff9600"><span>🔤</span><b>Verbos</b><small>Regulares e irregulares: juegos, repaso y consulta</small></a>
           <a class="practice-card" href="#/phrasal" style="--c:#ce82ff"><span>🧩</span><b>Phrasal verbs</b><small>give up, look after, turn off… con juegos y repaso</small></a>
           <a class="practice-card" href="#/tutor" style="--c:#58cc02"><span>🤖</span><b>Tutor con IA</b><small>Conversación real por voz con correcciones</small></a>
+          <a class="practice-card" href="#/translator" style="--c:#1cb0f6"><span>🌐</span><b>Traductor</b><small>Español ⇄ inglés natural, con alternativas y notas</small></a>
           <a class="practice-card" href="#/chat" style="--c:#2bb673"><span>💬</span><b>Diálogos guiados</b><small>Situaciones con opciones · sin internet</small></a>
           <a class="practice-card" href="#/grammar" style="--c:#2b70c9"><span>📘</span><b>Guía gramatical</b><small>Todas las reglas</small></a>
         </div>
@@ -1337,6 +1338,172 @@
       });
     });
   }
+
+  /* ------------------ TRADUCTOR (IA con caché local y respaldo sin internet) ------------------ */
+  const TR_MAX = 1000;
+  const TR_CACHE = 'englishup-tr-cache';
+  const TR_HIST = 'englishup-tr-hist';
+  let trDir = 'auto';
+  let trDraft = '';
+  const trLoad = (k) => { try { return JSON.parse(localStorage.getItem(k) || (k === TR_CACHE ? '{}' : '[]')); } catch (e) { return k === TR_CACHE ? {} : []; } };
+  const trSave = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* almacenamiento lleno: se ignora */ } };
+  const trKey = (dir, text) => `${dir}|${text.trim().replace(/\s+/g, ' ')}`;
+  function trCacheGet(dir, text) {
+    return trLoad(TR_CACHE)[trKey(dir, text)] || null;
+  }
+  function trCachePut(dir, text, r) {
+    const c = trLoad(TR_CACHE);
+    const key = trKey(dir, text);
+    const clean = { source_lang: r.source_lang, translation: r.translation, alternatives: r.alternatives || [], notes_es: r.notes_es || [], vocabulary: r.vocabulary || [], t: Date.now() };
+    c[key] = clean;
+    // Si la dirección era automática, también sirve para la dirección explícita (y al revés).
+    const explicit = r.source_lang === 'es' ? 'es-en' : 'en-es';
+    c[trKey(dir === 'auto' ? explicit : 'auto', text)] = clean;
+    const keys = Object.keys(c);
+    if (keys.length > 150) keys.sort((a, b) => c[a].t - c[b].t).slice(0, keys.length - 150).forEach((k) => delete c[k]);
+    trSave(TR_CACHE, c);
+  }
+  function trHistAdd(text, r) {
+    const h = trLoad(TR_HIST).filter((x) => x.text !== text);
+    h.unshift({ text, translation: r.translation, from: r.source_lang });
+    trSave(TR_HIST, h.slice(0, 20));
+  }
+  /** Traducción sin internet con el diccionario de la app (aproximada). */
+  function trOffline(text, dir) {
+    const D = window.Dict;
+    if (!D) return null;
+    const en = dir === 'en-es' || (dir === 'auto' && D.looksEnglish(text));
+    if (en) {
+      const r = D.translate(text);
+      if (!r || !r.text) return null;
+      // Sin IA no se arma una frase "traducida" palabra por palabra (sería engañosa): se muestra un glosario.
+      if (!r.exact && r.gloss) return { source_lang: 'en', translation: r.gloss.map(([w, es]) => `${w} = ${es}`).join(' · '), exact: false };
+      return { source_lang: 'en', translation: r.text, exact: true };
+    }
+    const words = text.trim().split(/\s+/);
+    if (words.length > 3) return null;
+    const hits = D.toEnglish(text);
+    return hits.length ? { source_lang: 'es', translation: hits.slice(0, 3).join(' / '), exact: true } : null;
+  }
+
+  routes.translator = () => {
+    const u = St.user();
+    const online = Cloud.enabled() && Cloud.connected(u);
+    const DIRS = [['auto', '✨ Detectar'], ['es-en', 'Español → Inglés'], ['en-es', 'Inglés → Español']];
+    app.innerHTML = `
+      <div class="screen page">
+        <div class="page-head"><a href="#/practice" class="back">←</a><h2>🌐 Traductor</h2></div>
+        <div class="seg" id="tr-dir">${DIRS.map(([k, n]) => `<button data-d="${k}" class="${k === trDir ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <div class="card tr-box">
+          <textarea id="tr-text" rows="4" maxlength="${TR_MAX}" placeholder="Escribe o pega un texto en español o en inglés…">${esc(trDraft)}</textarea>
+          <div class="row between small muted"><span id="tr-count">0/${TR_MAX}</span><span class="row gap">
+            ${Sp.canListen() ? '<button class="btn small secondary" id="tr-mic" title="Dictar">🎤</button>' : ''}
+            <button class="btn small secondary" id="tr-clear" title="Borrar">✕</button></span></div>
+        </div>
+        <button class="btn" id="tr-go">Traducir</button>
+        ${online ? '<p class="small muted center-text" id="tr-left">Traducción con IA: natural, con alternativas y notas. Los textos repetidos no gastan mensajes.</p>'
+          : `<p class="note small">${Cloud.enabled() ? '☁️ <a href="#/profile">Conecta tu cuenta a la nube</a> para traducciones completas con IA.' : 'Sin la nube configurada solo hay traducción aproximada con el diccionario de la app.'} Mientras tanto se usa el diccionario sin internet (palabras y frases conocidas).</p>`}
+        <div id="tr-out"></div>
+        <div id="tr-hist"></div>
+      </div>`;
+
+    const ta = $('#tr-text');
+    const count = () => { $('#tr-count').textContent = `${ta.value.length}/${TR_MAX}`; trDraft = ta.value; };
+    count();
+    ta.addEventListener('input', count);
+    $$('#tr-dir button').forEach((b) => b.addEventListener('click', () => {
+      trDir = b.dataset.d; $$('#tr-dir button').forEach((c) => c.classList.toggle('on', c === b));
+    }));
+    $('#tr-clear').addEventListener('click', () => { ta.value = ''; count(); $('#tr-out').innerHTML = ''; ta.focus(); });
+    const mic = $('#tr-mic');
+    if (mic) mic.addEventListener('click', async () => {
+      const lang = trDir === 'es-en' ? 'es-MX' : trDir === 'en-es' ? 'en-US' : (/[áéíóúñ¿¡]/i.test(ta.value) ? 'es-MX' : 'en-US');
+      mic.textContent = '⏺️'; mic.disabled = true;
+      try {
+        const r = await Sp.listen({ lang, timeout: 12000, onInterim: (t) => { ta.value = t; count(); } });
+        ta.value = r.alternatives[0]; count();
+      } catch (e) { if (e.message !== 'no-speech') toast('No se pudo usar el micrófono.'); }
+      mic.textContent = '🎤'; mic.disabled = false;
+    });
+
+    function drawHist() {
+      const h = trLoad(TR_HIST);
+      $('#tr-hist').innerHTML = h.length ? `<h3>Recientes</h3><div class="vocab-list">${h.map((x, i) => `
+        <button class="vocab-item tr-h" data-i="${i}"><div class="grow"><b>${esc(x.text.slice(0, 70))}${x.text.length > 70 ? '…' : ''}</b><div class="small muted">${esc(x.translation.slice(0, 80))}${x.translation.length > 80 ? '…' : ''}</div></div></button>`).join('')}</div>
+        <button class="btn small secondary" id="tr-hclear">Borrar historial</button>` : '';
+      $$('.tr-h').forEach((b) => b.addEventListener('click', () => {
+        const x = h[Number(b.dataset.i)]; ta.value = x.text; count(); translate();
+        window.scrollTo(0, 0);
+      }));
+      const hc = $('#tr-hclear');
+      if (hc) hc.addEventListener('click', () => { trSave(TR_HIST, []); drawHist(); });
+    }
+
+    function show(r, text, how) {
+      const toEn = r.source_lang === 'es';
+      const vocab = (r.vocabulary || []).filter((v) => v && v.en && v.es);
+      $('#tr-out').innerHTML = `
+        <div class="card tr-res">
+          <div class="small muted">${toEn ? 'Español → Inglés' : 'Inglés → Español'}${how === 'cache' ? ' · ⚡ guardada (sin gastar)' : how === 'offline' ? ` · 📖 diccionario sin internet${r.exact ? '' : ' · solo significados palabra por palabra; para la frase completa se necesita la IA'}` : ''}</div>
+          <p class="tr-main" lang="${toEn ? 'en' : 'es'}">${esc(r.translation)}</p>
+          <div class="row gap wrap">
+            ${toEn ? '<button class="btn small secondary" id="tr-say">🔊 Escuchar</button>' : '<button class="btn small secondary" id="tr-say">🔊 Escuchar original</button>'}
+            <button class="btn small secondary" id="tr-copy">📋 Copiar</button>
+            ${toEn ? '<a class="btn small secondary" id="tr-practice" href="#/voicelab">🎤 Practicar</a>' : ''}
+          </div>
+          ${(r.alternatives || []).length ? `<h4>Otras formas de decirlo</h4>${r.alternatives.map((a) => `<div class="tr-alt"><span class="chip-s">${esc(a.label_es)}</span> ${esc(a.text)}</div>`).join('')}` : ''}
+          ${(r.notes_es || []).length ? `<h4>Notas</h4><ul class="tr-notes">${r.notes_es.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+          ${vocab.length ? `<h4>Vocabulario</h4><div class="vocab-list">${vocab.map((v, i) => `
+            <div class="vocab-item row gap"><div class="grow"><b>${esc(v.en)}</b> <span class="muted">— ${esc(v.es)}</span></div><button class="btn small secondary tr-add" data-i="${i}">${u.progress.words[v.en] ? '✓' : '+ Tarjetas'}</button></div>`).join('')}</div>` : ''}
+        </div>`;
+      const englishText = toEn ? r.translation : text;
+      $('#tr-say').addEventListener('click', () => Sp.speak(englishText));
+      $('#tr-copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(r.translation); toast('✅ Copiado'); } catch (e) { toast('No se pudo copiar'); }
+      });
+      const pr = $('#tr-practice');
+      if (pr) pr.addEventListener('click', () => { try { sessionStorage.setItem('englishup-voicelab', r.translation); } catch (e) { /* noop */ } });
+      $$('.tr-add').forEach((b) => b.addEventListener('click', () => {
+        const v = vocab[Number(b.dataset.i)];
+        St.update((x) => St.learnWords(x, [[v.en, v.es, '🌐']]));
+        b.textContent = '✓'; b.disabled = true; toast(`🃏 “${esc(v.en)}” agregada a tus tarjetas`);
+      }));
+    }
+
+    let busy = false;
+    async function translate() {
+      const text = ta.value.trim();
+      if (!text || busy) return;
+      const cached = trCacheGet(trDir, text);
+      if (cached) { show(cached, text, 'cache'); trHistAdd(text, cached); drawHist(); return; }
+      if (!online) {
+        const r = trOffline(text, trDir);
+        if (r) show(r, text, 'offline');
+        else $('#tr-out').innerHTML = `<div class="card"><p>📖 No encontré este texto en el diccionario sin internet.</p><p class="small muted">${Cloud.enabled() ? 'Conecta tu cuenta a la nube para traducir cualquier texto con IA.' : 'Prueba con palabras sueltas o frases cortas en inglés.'}</p></div>`;
+        return;
+      }
+      busy = true;
+      const btn = $('#tr-go'); btn.disabled = true; btn.textContent = 'Traduciendo…';
+      $('#tr-out').innerHTML = '<div class="card center-text"><div class="msg-bubble typing"><span></span><span></span><span></span></div></div>';
+      try {
+        const r = await Cloud.tutor(St.user(), { mode: 'translate', text, direction: trDir, level: u.level });
+        if (!r || typeof r.translation !== 'string') throw new Error('Respuesta no válida del servidor.');
+        trCachePut(trDir, text, r);
+        trHistAdd(text, r);
+        show(r, text, 'ai');
+        drawHist();
+        if (typeof r.remaining === 'number' && $('#tr-left')) $('#tr-left').textContent = `Te quedan ${r.remaining} usos de IA hoy (tutor + traductor). Los textos repetidos no gastan.`;
+      } catch (e) {
+        const off = trOffline(text, trDir);
+        $('#tr-out').innerHTML = `<div class="card"><p>⚠️ ${esc(e.message)}</p></div>`;
+        if (off) { const keep = $('#tr-out').innerHTML; show(off, text, 'offline'); $('#tr-out').insertAdjacentHTML('afterbegin', keep); }
+      }
+      busy = false; btn.disabled = false; btn.textContent = 'Traducir';
+    }
+    $('#tr-go').addEventListener('click', translate);
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) translate(); });
+    drawHist();
+  };
 
   /* ------------------ ENTRENADOR DE PRONUNCIACIÓN ------------------ */
   const Pn = window.Pron;
@@ -2156,6 +2323,8 @@
     const units = unlockedUnits(u);
     const sentences = units.flatMap((un) => un.sentences.map((s) => ({ en: s[0], es: s[1], level: un.level, unit: un.title })));
     let current = sentences[sentences.length - 1] || { en: 'Hello, how are you?', es: 'Hola, ¿cómo estás?' };
+    // Frase enviada desde el traductor ("🎤 Practicar")
+    try { const fromTr = sessionStorage.getItem('englishup-voicelab'); if (fromTr) { sessionStorage.removeItem('englishup-voicelab'); current = { en: fromTr.slice(0, 300), es: '' }; } } catch (e) { /* noop */ }
     const draw = () => {
       app.innerHTML = `
         <div class="screen page">
