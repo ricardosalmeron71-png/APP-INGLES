@@ -554,6 +554,44 @@ blow away|impresionar / volar (con el viento)|B2|s|e|The view [blew] me [away].|
   function speakEx(x) {
     return { type: 'speak', skill: 'speaking', phrasal: x.id, question: `Di la frase con "${x.id}"`, text: plain(x), translation: x.exEs };
   }
+  /* ------------------ PHRASAL VERBS EN SUS DIFERENTES TIEMPOS ------------------ */
+  const verbOf = (x) => window.Verbs.conjugate(x.verb);
+  /** Conjuga el phrasal: "She gave up" · "She didn't give up" · "Did she give up?" */
+  function conj(x, tid, pid, pol) {
+    const r = window.Tenses.conj(verbOf(x), tid, pid, pol || 'aff');
+    const add = (t) => (t.endsWith('?') ? `${t.slice(0, -1)} ${x.particle}?` : `${t} ${x.particle}`);
+    return { text: add(r.text), answers: r.answers.map(add), subject: r.subject };
+  }
+  const POL_ES = { aff: 'afirmativa', neg: 'negativa', q: 'pregunta' };
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const tensesFor = (opts) => (opts && opts.tenses && opts.tenses.length ? opts.tenses : window.Tenses.TENSES.slice(0, 5));
+  /** Escribir el phrasal en un tiempo dado: "she / give up → pasado simple" */
+  function tenseFormEx(x, opts) {
+    const t = pick(tensesFor(opts));
+    const pid = pick(['I', 'you', 'he', 'she', 'we', 'they']);
+    const pol = Math.random() < 0.6 ? 'aff' : pick(['neg', 'q']);
+    const c = conj(x, t.id, pid, pol);
+    return { type: 'translate', skill: 'grammar', phrasal: x.id, tense: t.id, strict: true,
+      question: `${t.icon} Escribe en ${t.name.toLowerCase()} (${POL_ES[pol]})`,
+      source: `${c.subject} / ${x.id}  (${firstEs(x)})`, hint: `Fórmula: ${pol === 'neg' ? t.neg : pol === 'q' ? t.q : t.aff} — la partícula "${x.particle}" no cambia`,
+      answers: c.answers, explain: `${t.name}: ${c.text}`, sayAfter: c.text };
+  }
+  /** Reconocer el tiempo: "¿Qué frase está en presente perfecto?" */
+  function tenseChoiceEx(x, opts) {
+    const pool = tensesFor(opts).length >= 4 ? tensesFor(opts) : window.Tenses.TENSES.slice(0, 5);
+    const ts = shuffle(pool).slice(0, 4), t = ts[0];
+    const pid = pick(['I', 'you', 'he', 'she', 'we', 'they']);
+    const texts = ts.map((y) => conj(x, y.id, pid, 'aff').text);
+    if (new Set(texts).size < texts.length) return null;
+    const opts2 = shuffle(texts);
+    return { type: 'choice', skill: 'grammar', phrasal: x.id, tense: t.id, question: `${t.icon} ¿Qué frase está en ${t.name.toLowerCase()}?`,
+      options: opts2, answer: opts2.indexOf(texts[0]), speakOptions: true, explain: `${t.name}: ${t.aff}. ${t.use}` };
+  }
+  /** Tabla con los 9 tiempos para una persona */
+  function tenseTable(x, pid, pol) {
+    return window.Tenses.TENSES.map((t) => ({ t, text: conj(x, t.id, pid, pol).text }));
+  }
+
   function sentenceTransEx(x) {
     const opts = shuffle([x.exEs, ...shuffle(list.filter((y) => y.id !== x.id && y.topic === x.topic)).slice(0, 2).map((y) => y.exEs)]);
     return { type: 'choice', skill: 'reading', phrasal: x.id, question: '¿Qué significa esta frase?', audio: plain(x), options: opts, answer: opts.indexOf(x.exEs), explain: `${x.id} = ${x.es}` };
@@ -568,13 +606,18 @@ blow away|impresionar / volar (con el viento)|B2|s|e|The view [blew] me [away].|
       explain: x.type === 's' ? `"${x.id}" es separable: con un pronombre (it, him, her, them) este va en medio → ${good}.` : `"${x.id}" es inseparable: el objeto siempre va después → ${good}.` };
   }
 
-  /** Crea una sesión de práctica. mode: mix | write | oral */
-  function buildSession(items, mode, poolForOptions) {
+  /** Crea una sesión de práctica. mode: mix | write | oral | tenses. opts.tenses = tiempos del nivel del alumno */
+  function buildSession(items, mode, poolForOptions, opts) {
     const pool = poolForOptions && poolForOptions.length >= 8 ? poolForOptions : list;
     const out = [];
     items.forEach((x, i) => {
-      if (mode === 'write') {
+      if (mode === 'tenses') {
+        out.push(tenseChoiceEx(x, opts) || tenseFormEx(x, opts));
+        out.push(tenseFormEx(x, opts));
+        if (i % 2 === 0) out.push(tenseEx(x) || tenseFormEx(x, opts));
+      } else if (mode === 'write') {
         out.push(tenseEx(x) || writeEx(x));
+        if (i % 3 === 2) out.push(tenseFormEx(x, opts));
         out.push(particleEx(x) || verbEx(x));
         if (i % 2 === 0) out.push(i % 4 === 0 ? writeEx(x) : listenEx(x));
       } else if (mode === 'oral') {
@@ -589,6 +632,7 @@ blow away|impresionar / volar (con el viento)|B2|s|e|The view [blew] me [away].|
         if (r === 3) out.push(i % 2 ? speakEx(x) : listenEx(x));
         if (r === 4) out.push(tenseEx(x) || writeEx(x));
         if (i % 3 === 1) out.push(sentenceTransEx(x));
+        if (i % 4 === 3) out.push(tenseChoiceEx(x, opts) || tenseFormEx(x, opts));
       }
     });
     if (mode === 'mix' && items.length >= 4) {
@@ -617,5 +661,5 @@ blow away|impresionar / volar (con el viento)|B2|s|e|The view [blew] me [away].|
     return list.filter((x) => x.id.includes(n) || norm(x.es).includes(n));
   }
 
-  return { list, byId, TOPICS, TYPES, PARTICLE_GUIDE, GROUPS, groupItems, record, stats, due, hard, forLevel, pickForSession, buildSession, quickQuestion, particleGap, plain, firstEs, search };
+  return { conj, tenseTable, POL_ES, list, byId, TOPICS, TYPES, PARTICLE_GUIDE, GROUPS, groupItems, record, stats, due, hard, forLevel, pickForSession, buildSession, quickQuestion, particleGap, plain, firstEs, search };
 })();

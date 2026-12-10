@@ -676,3 +676,4 @@ body.tr-on .tw:hover, body.tr-on .tw.active { background: rgba(28,176,246,.18); 
 /* Phrasal verbs */
 .pv-gap { font-size: 1.35rem; line-height: 1.45; font-weight: 800; }
 .pv-gap .blank { display: inline-block; min-width: 56px; border-bottom: 3px solid var(--blue); color: var(--blue); }
+.vocab-item.dim { opacity: .6; }

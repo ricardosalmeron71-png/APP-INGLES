@@ -998,7 +998,7 @@
       ...base,
       onResult: (ex, ok, retry) => {
         base.onResult(ex, ok, retry);
-        if (ex.phrasal && !retry) St.update((x) => { Pv.record(x, ex.phrasal, ok); Eg.track(x, 'verbs', 1); });
+        if (ex.phrasal && !retry) St.update((x) => { Pv.record(x, ex.phrasal, ok); if (ex.tense) Tn.record(x, ex.tense, ok); Eg.track(x, 'verbs', 1); });
       }
     };
   };
@@ -1044,6 +1044,7 @@
             <a class="btn secondary" href="#/phrasal/list">📖 Consultar</a>
             <button class="btn secondary" id="pv-guide">💡 Cómo funcionan</button>
           </div>
+          <a class="btn secondary" href="#/phrasal/play/review/tenses">⏰ Practicar en sus diferentes tiempos</a>
           ${hard ? `<a class="btn small secondary" href="#/phrasal/play/hard/mix">❌ Practicar mis difíciles (${hard})</a>` : ''}
         </div>
         <h3>🎮 Juegos</h3>
@@ -1091,6 +1092,7 @@
         <a class="btn" href="#/phrasal/play/${gid}/mix">🎲 Mixto (significado, partícula, escuchar y hablar)</a>
         <a class="btn secondary" href="#/phrasal/play/${gid}/write">✍️ Escrito</a>
         <a class="btn secondary" href="#/phrasal/play/${gid}/oral">🎤 Oral y pronunciación</a>
+        <a class="btn secondary" href="#/phrasal/play/${gid}/tenses">⏰ En sus diferentes tiempos</a>
         <a class="btn secondary" href="#/phrasal/time/${gid}">⏱️ Contrarreloj de partículas</a>
         <a class="btn secondary" href="#/phrasal/memo/${gid}">🃏 Memorama</a>
         <button class="btn ghost" data-close>Cancelar</button>
@@ -1109,9 +1111,10 @@
     const u = St.user();
     const items = pvPool(u, gid, 8);
     if (!items.length) return go('/phrasal');
-    const md = ['mix', 'write', 'oral'].includes(mode) ? mode : 'mix';
+    const md = ['mix', 'write', 'oral', 'tenses'].includes(mode) ? mode : 'mix';
     const g = Pv.GROUPS.find((x) => x.id === gid);
-    let ex = Pv.buildSession(items, md, g ? Pv.groupItems(gid) : Pv.list);
+    const lvlT = Tn.forLevel(u.level);
+    let ex = Pv.buildSession(items, md, g ? Pv.groupItems(gid) : Pv.list, { tenses: lvlT.length >= 3 ? lvlT : Tn.TENSES.slice(0, 5) });
     if (speakingDisabled(u) && md !== 'oral') ex = ex.filter((e) => e.type !== 'speak');
     let finished = false;
     leaveGuard = () => finished || confirm('¿Salir de la práctica de phrasal verbs?');
@@ -1301,6 +1304,10 @@
       <div class="vocab-list"><button class="vocab-item" data-say="${esc(Pv.plain(x))}">🔊 <b>${esc(Pv.plain(x))}</b><div class="small muted">${esc(x.exEs)}</div></button></div>
       <p class="small">${esc(t.desc)}${pronounEx ? ` · Con pronombre: <b>${esc(pronounEx)}</b>` : ''}</p>
       ${forms ? `<h4>Se conjuga como "${esc(x.verb)}"</h4><div class="vocab-list"><button class="vocab-item" data-say="${esc(forms.join(', '))}">🔊 <b>${esc(forms.join(' – '))}</b><div class="small muted">presente – pasado – participio – gerundio · la partícula no cambia</div></button></div>` : ''}
+      <h4>⏰ En sus diferentes tiempos</h4>
+      <div class="chips-row" id="pvt-p">${['I', 'you', 'he', 'she', 'we', 'they'].map((pp, i) => `<button class="chip-s ${i === 3 ? 'on' : ''}" data-p="${pp}">${pp}</button>`).join('')}</div>
+      <div class="seg" id="pvt-pol">${Object.entries(Pv.POL_ES).map(([k, l], i) => `<button data-pol="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
+      <div class="vocab-list" id="pvt"></div>
       ${fam.length ? `<h4>Familia de "${esc(x.verb)}"</h4><div class="chips-row">${fam.map((y) => `<button class="chip-s" data-pvf="${esc(y.id)}">${esc(y.id)} <small class="muted">${esc(Pv.firstEs(y))}</small></button>`).join('')}</div>` : ''}
       ${r ? `<p class="small muted">Tu memoria: ${pvDots(r)} · ✔️ ${r.ok} · ✖️ ${r.bad}</p>` : ''}
       <h4>🎤 Practica la pronunciación</h4>
@@ -1315,6 +1322,15 @@
       const sk = $('.skip-speak', holder); if (sk) sk.remove();
       const tt = $('.ex-title', holder); if (tt) tt.remove();
       $$('[data-pvf]', m).forEach((el) => el.addEventListener('click', () => { close(); setTimeout(() => pvDetail(el.dataset.pvf), 50); }));
+      let tp = 'she', tpol = 'aff';
+      const lvlIds = Tn.forLevel(u.level).map((t) => t.id);
+      const drawT = () => {
+        $('#pvt', m).innerHTML = Pv.tenseTable(x, tp, tpol).map((r) => `<button class="vocab-item ${lvlIds.includes(r.t.id) ? '' : 'dim'}" data-say="${esc(r.text)}">🔊 <b>${esc(r.text)}</b><div class="small muted">${r.t.icon} ${esc(r.t.name)}</div></button>`).join('');
+        Ex.bindSpeakers($('#pvt', m));
+      };
+      $$('#pvt-p .chip-s', m).forEach((c) => c.addEventListener('click', () => { tp = c.dataset.p; $$('#pvt-p .chip-s', m).forEach((d) => d.classList.toggle('on', d === c)); drawT(); }));
+      $$('#pvt-pol button', m).forEach((c) => c.addEventListener('click', () => { tpol = c.dataset.pol; $$('#pvt-pol button', m).forEach((d) => d.classList.toggle('on', d === c)); drawT(); }));
+      drawT();
       $('#pvadd', m).addEventListener('click', (e) => {
         St.update((y) => { const p = (y.progress.phrasal = y.progress.phrasal || {}); p[id] = { ...(p[id] || { box: 1, ok: 0, bad: 0 }), due: St.today() }; });
         e.target.disabled = true; e.target.textContent = '✅ Agregado al repaso de hoy';
